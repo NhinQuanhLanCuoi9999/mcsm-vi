@@ -8,37 +8,38 @@
   const CACHE_KEY = `mcsm_vi_releases_${REPO_OWNER}_${REPO_NAME}_v3`;
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
-  // Verified fallback snapshot of v1.0.3-a if GitHub API is rate-limited or offline
+  // Verified fallback snapshot of v1.0.4-a if GitHub API is rate-limited or offline
   const FALLBACK_RELEASES = [
     {
-      tag_name: "v1.0.3-a",
-      name: "Minecraft: Story Mode - Season 1 VIỆT HÓA v1.0.3",
+      tag_name: "v1.0.4-a",
+      name: "Minecraft: Story Mode - Season 1 VIỆT HÓA v1.0.4",
       draft: false,
       prerelease: false,
-      published_at: "2026-11-26T12:25:04Z",
-      html_url: `${REPO_URL}/releases/tag/v1.0.3-a`,
+      published_at: "2026-11-30T01:48:00Z",
+      html_url: `${REPO_URL}/releases/tag/v1.0.4-a`,
       assets: [
         {
           name: "MCSM-Vietnamese-Setup.exe",
-          size: 11766272,
+          size: 11768320,
           download_count: null,
-          browser_download_url: `${REPO_URL}/releases/download/v1.0.3-a/MCSM-Vietnamese-Setup.exe`,
+          browser_download_url: `${REPO_URL}/releases/download/v1.0.4-a/MCSM-Vietnamese-Setup.exe`,
         },
       ],
       body: [
-        "# Minecraft: Story Mode — Season One · Việt hóa `v1.0.3` (`v1.0.3-a`)",
+        "# Minecraft: Story Mode — Season One · Việt hóa `v1.0.4` (`v1.0.4-a`)",
         "",
-        "Bản cập nhật sửa toàn diện **101 dòng thoại & lựa chọn nhánh** sai xưng hô xuyên suốt Tập 2–8 (trọng tâm Gabriel, Petra, Magnus, Ellegaard, Soren, Ivor, Harper, Hadrian & Mevia), đồng bộ cả hai tuyến Jesse Nữ & Jesse Nam.",
+        "Bản cập nhật bổ sung **Hiển thị Tập & `%` tiến độ trực tiếp trên màn hình Tạm dừng (phím Cách / `Space`)**, hoạt động độc lập ngay cả khi không mở Discord và đồng bộ theo thời gian thực toàn bộ 230 mốc checkpoint từ Tập 1–8.",
         "",
         "## Tính năng đầy đủ",
-        "- **Trọn bộ Tập 1–8:** Hỗ trợ cả Jesse nam & nữ, 7 font pixel tiếng Việt, bảng hiệu 3D và danh đề đầu/cuối tập.",
+        "- **Trọn bộ Tập 1–8:** Hỗ trợ cả Jesse nam & nữ (kèm 101 dòng xưng hô đã hiệu đính), 7 font pixel tiếng Việt, bảng hiệu 3D và danh đề đầu/cuối tập.",
+        "- **Hiển thị Tập & `%` khi Tạm dừng (`Space`):** Nhấn phím Cách hiện ngay dòng phụ đề pixel `Tập X: <Tên tập> • Hoàn thành Y%` dưới chữ `Đã tạm dừng`.",
         "- **Bỏ qua tóm tắt đầu tập (giữ phím `K`):** Huy hiệu đặt ở góc trên-phải, không đè phụ đề phía dưới.",
         "- **Discord Rich Presence:** Hiển thị trạng thái đang chơi Tập 1–8 cùng phần trăm tiến độ theo thời gian thực.",
         "- **Trình cài đặt 1 tệp duy nhất:** Tự hỗ trợ DirectX 9.0c / VC++ runtime, cài đè nâng cấp an toàn, không sửa tệp game gốc và không mất save.",
         "",
         "## Kiểm tra tệp",
         "- **Tệp tải về:** `MCSM-Vietnamese-Setup.exe` (`~11.22` MB)",
-        "- **SHA-256:** `cf41fd86b7fb5d66e89d1bf6f2abf110b0aa96d25035f2109123db4a33ce6c51`",
+        "- **SHA-256:** `b20ac2c83ded2b248db5a95c7b811cbfbcd202f559213956eb25b4e96a4349d7`",
       ].join("\n"),
     },
   ];
@@ -990,7 +991,7 @@
         syncEl.textContent = "Đã đồng bộ trực tiếp từ GitHub Releases.";
       } else {
         const suffix = errorReason ? ` (${errorReason})` : "";
-        syncEl.textContent = `Tạm dùng bản lưu dự phòng v1.0.3-a${suffix}.`;
+        syncEl.textContent = `Tạm dùng bản lưu dự phòng v1.0.4-a${suffix}.`;
       }
     }
 

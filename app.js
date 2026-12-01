@@ -8,30 +8,30 @@
   const CACHE_KEY = `mcsm_vi_releases_${REPO_OWNER}_${REPO_NAME}_v3`;
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
-  // Verified fallback snapshot of v1.0.4-a if GitHub API is rate-limited or offline
+  // Verified fallback snapshot of v1.0.5-a if GitHub API is rate-limited or offline
   const FALLBACK_RELEASES = [
     {
-      tag_name: "v1.0.4-a",
-      name: "Minecraft: Story Mode - Season 1 VIỆT HÓA v1.0.4",
+      tag_name: "v1.0.5-a",
+      name: "Minecraft: Story Mode - Season 1 VIỆT HÓA v1.0.5",
       draft: false,
       prerelease: false,
-      published_at: "2026-11-30T01:48:00Z",
-      html_url: `${REPO_URL}/releases/tag/v1.0.4-a`,
+      published_at: "2026-12-01T17:02:00Z",
+      html_url: `${REPO_URL}/releases/tag/v1.0.5-a`,
       assets: [
         {
           name: "MCSM-Vietnamese-Setup.exe",
           size: 11768320,
           download_count: null,
-          browser_download_url: `${REPO_URL}/releases/download/v1.0.4-a/MCSM-Vietnamese-Setup.exe`,
+          browser_download_url: `${REPO_URL}/releases/download/v1.0.5-a/MCSM-Vietnamese-Setup.exe`,
         },
       ],
       body: [
-        "# Minecraft: Story Mode — Season One · Việt hóa `v1.0.4` (`v1.0.4-a`)",
+        "# Minecraft: Story Mode — Season One · Việt hóa `v1.0.5` (`v1.0.5-a`)",
         "",
-        "Bản cập nhật bổ sung **Hiển thị Tập & `%` tiến độ trực tiếp trên màn hình Tạm dừng (phím Cách / `Space`)**, hoạt động độc lập ngay cả khi không mở Discord và đồng bộ theo thời gian thực toàn bộ 230 mốc checkpoint từ Tập 1–8.",
+        "Bản cập nhật sửa triệt để lỗi **thẻ danh đề mở đầu Tập 5 bị lún chữ `GIỚI THIỆU` xuống mặt cỏ** (`Y = 0.78` trên cả hai nhánh Jesse nữ & nam) và **đồng bộ đúng tên riêng gốc `Wither Storm` trên toàn bộ 280 dòng thoại** xuyên suốt Mùa 1.",
         "",
         "## Tính năng đầy đủ",
-        "- **Trọn bộ Tập 1–8:** Hỗ trợ cả Jesse nam & nữ (kèm 101 dòng xưng hô đã hiệu đính), 7 font pixel tiếng Việt, bảng hiệu 3D và danh đề đầu/cuối tập.",
+        "- **Trọn bộ Tập 1–8:** Hỗ trợ cả Jesse nam & nữ, đồng bộ tên riêng `Wither Storm`, 7 font pixel tiếng Việt, bảng hiệu 3D và danh đề đầu/cuối tập.",
         "- **Hiển thị Tập & `%` khi Tạm dừng (`Space`):** Nhấn phím Cách hiện ngay dòng phụ đề pixel `Tập X: <Tên tập> • Hoàn thành Y%` dưới chữ `Đã tạm dừng`.",
         "- **Bỏ qua tóm tắt đầu tập (giữ phím `K`):** Huy hiệu đặt ở góc trên-phải, không đè phụ đề phía dưới.",
         "- **Discord Rich Presence:** Hiển thị trạng thái đang chơi Tập 1–8 cùng phần trăm tiến độ theo thời gian thực.",
@@ -39,7 +39,7 @@
         "",
         "## Kiểm tra tệp",
         "- **Tệp tải về:** `MCSM-Vietnamese-Setup.exe` (`~11.22` MB)",
-        "- **SHA-256:** `b20ac2c83ded2b248db5a95c7b811cbfbcd202f559213956eb25b4e96a4349d7`",
+        "- **SHA-256:** `81aa2f7b40cc61be4fd093ba48f81707f4830aae1db6e0b87b1de43151773fa1`",
       ].join("\n"),
     },
   ];
@@ -991,7 +991,7 @@
         syncEl.textContent = "Đã đồng bộ trực tiếp từ GitHub Releases.";
       } else {
         const suffix = errorReason ? ` (${errorReason})` : "";
-        syncEl.textContent = `Tạm dùng bản lưu dự phòng v1.0.4-a${suffix}.`;
+        syncEl.textContent = `Tạm dùng bản lưu dự phòng v1.0.5-a${suffix}.`;
       }
     }
 

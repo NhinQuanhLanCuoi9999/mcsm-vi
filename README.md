@@ -19,7 +19,7 @@
 
 <p>
   <a href="https://nhinquanhlancuoi9999.github.io/mcsm-vi/"><strong>Trang giới thiệu &amp; Tải nhanh (GitHub Pages)</strong></a> ·
-  <a href="https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.4-a"><strong>Tải Season One v1.0.4-a</strong></a> ·
+  <a href="https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.5-a"><strong>Tải Season One v1.0.5-a</strong></a> ·
   <a href="https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases">Tất cả bản phát hành</a> ·
   <a href="https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/issues">Báo lỗi (GitHub Issues)</a>
 </p>
@@ -52,20 +52,20 @@ Kho lưu trữ phân tách bản phát hành hai mùa theo **hậu tố tag** đ
 
 | Mùa trò chơi | Quy ước tag | Trạng thái | Bản mới nhất | Nội dung chính |
 | :--- | :---: | :---: | :---: | :--- |
-| **Minecraft: Story Mode — Season One** (Mùa 1) | `*-a` | **Đã phát hành** | [`v1.0.4-a`](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.4-a) | Trọn bộ Tập 1–8 (Jesse nữ & nam), giao diện, 7 font pixel tiếng Việt, Bỏ qua Recap (`K`), Hiện Tập & `%` khi Tạm dừng (`Space`), Discord Presence & DirectX 9.0c |
+| **Minecraft: Story Mode — Season One** (Mùa 1) | `*-a` | **Đã phát hành** | [`v1.0.5-a`](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.5-a) | Trọn bộ Tập 1–8 (Jesse nữ & nam), đồng bộ tên gốc `Wither Storm`, 7 font pixel tiếng Việt, Bỏ qua Recap (`K`), Hiện Tập & `%` khi Tạm dừng (`Space`), Discord Presence & DirectX 9.0c |
 | **Minecraft: Story Mode — Season Two** (Mùa 2) | `*-b` | **Sắp ra mắt** | *Đang chờ phát hành* | Cập nhật sau bản Season One — tự động mở tải trên trang giới thiệu ngay khi tag `*-b` được phát hành |
 
 > [!TIP]
-> **Tải nhanh cho Windows PC:** Mở [Trang giới thiệu chính thức](https://nhinquanhlancuoi9999.github.io/mcsm-vi/) hoặc tải trực tiếp tệp cài đặt **[`MCSM-Vietnamese-Setup.exe` (`v1.0.4-a`, ~11.22 MB)](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/download/v1.0.4-a/MCSM-Vietnamese-Setup.exe)** từ trang [bản phát hành `v1.0.4-a` trên GitHub Releases](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.4-a).
+> **Tải nhanh cho Windows PC:** Mở [Trang giới thiệu chính thức](https://nhinquanhlancuoi9999.github.io/mcsm-vi/) hoặc tải trực tiếp tệp cài đặt **[`MCSM-Vietnamese-Setup.exe` (`v1.0.5-a`, ~11.22 MB)](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/download/v1.0.5-a/MCSM-Vietnamese-Setup.exe)** từ trang [bản phát hành `v1.0.5-a` trên GitHub Releases](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.5-a).
 
 ---
 
 ## Tính năng nổi bật của bản Việt hóa Season One
 
-- **Dịch trọn bộ 8 tập cốt truyện & giao diện dùng chung (`37,092` mục thay đổi / `38,440` dòng `.landb`):** Phủ đầy đủ cả hai tuyến **Jesse nữ & Jesse nam**, toàn bộ lời thoại, lựa chọn nhánh, bảng hiệu 3D trong cảnh, màn hình kính VR của Harper (Tập 7), danh đề mở đầu và danh đề cuối tập; đã hiệu đính toàn diện xưng hô theo từng nhánh nhân vật xuyên suốt Tập 2–8 (`101` dòng sửa từ `v1.0.3-a`).
+- **Dịch trọn bộ 8 tập cốt truyện & giao diện dùng chung (`37,092` mục thay đổi / `38,440` dòng `.landb`):** Phủ đầy đủ cả hai tuyến **Jesse nữ & Jesse nam**, toàn bộ lời thoại, lựa chọn nhánh, bảng hiệu 3D trong cảnh, màn hình kính VR của Harper (Tập 7), danh đề mở đầu và danh đề cuối tập; đã hiệu đính toàn diện xưng hô theo nhánh nhân vật và đồng bộ đúng tên riêng gốc **`Wither Storm`** xuyên suốt cả mùa.
 - **Bộ 7 font pixel tiếng Việt đúng phong cách Minecraft:** Giữ nguyên nét chữ vuông đặc trưng của trò chơi với đầy đủ dấu tiếng Việt (`0` lỗi thiếu ký tự). Toàn bộ font được dựng trực tiếp trên máy người dùng từ bản game hợp pháp trong lúc cài đặt, không đóng gói tài sản bản quyền trong bộ cài.
 - **Tiện ích tích hợp tùy chọn (bật/tắt trực tiếp trong `Cài đặt → Lối chơi`):**
-  - **Hiển thị Tập & `%` hoàn thành khi Tạm dừng (phím `Space`, mới ở `v1.0.4-a`):** Khi nhấn phím Cách để tạm dừng, ngay dưới dòng **`Đã tạm dừng`** hiện thêm dòng phụ đề pixel nhỏ (`Tập X: <Tên tập> • Hoàn thành Y%`) theo 230 mốc checkpoint — chạy độc lập ngay cả khi không mở Discord.
+  - **Hiển thị Tập & `%` hoàn thành khi Tạm dừng (phím `Space`):** Khi nhấn phím Cách để tạm dừng, ngay dưới dòng **`Đã tạm dừng`** hiện thêm dòng phụ đề pixel nhỏ (`Tập X: <Tên tập> • Hoàn thành Y%`) theo 230 mốc checkpoint — chạy độc lập ngay cả khi không mở Discord.
   - **Bỏ qua tóm tắt đầu tập (giữ phím `K`):** Hỗ trợ các tập **2, 3, 4, 6, 7, 8** với huy hiệu đặt gọn ở góc trên-phải, hoàn toàn không che phụ đề tiếng Việt.
   - **Discord Rich Presence thời gian thực:** Tự động hiển thị trạng thái **Menu chính** hoặc **Tập 1–8 kèm `%` tiến độ** ngay trên hồ sơ Discord.
 - **Cài đặt 1 tệp duy nhất, an toàn và gỡ sạch về nguyên bản:**
@@ -137,14 +137,14 @@ Huy hiệu đặt gọn ở **góc trên-phải**, tách biệt hoàn toàn vớ
 ## Hướng dẫn cài đặt và gỡ bản Việt hóa PC
 
 1. **Thoát hoàn toàn game** (*MinecraftStoryMode.exe*) nếu đang mở.
-2. Tải tệp **`MCSM-Vietnamese-Setup.exe`** từ bản phát hành [`v1.0.4-a`](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.4-a) (hoặc bản mang hậu tố `-a` mới nhất trong mục [GitHub Releases](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases)).
-3. Mở bộ cài, chọn đúng thư mục gốc cài đặt *Minecraft: Story Mode* trên máy bạn (nơi chứa `MinecraftStoryMode.exe` và thư mục `Archives`), giữ nguyên các mục đã tích sẵn rồi nhấn **Tiếp → Cài đặt**. Nếu đã cài bản cũ hơn (`v1.0.3-a` hoặc `v1.0.2-a`), bạn có thể cài đè nâng cấp trực tiếp mà không ảnh hưởng `SaveData`.
+2. Tải tệp **`MCSM-Vietnamese-Setup.exe`** từ bản phát hành [`v1.0.5-a`](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases/tag/v1.0.5-a) (hoặc bản mang hậu tố `-a` mới nhất trong mục [GitHub Releases](https://github.com/NhinQuanhLanCuoi9999/mcsm-vi/releases)).
+3. Mở bộ cài, chọn đúng thư mục gốc cài đặt *Minecraft: Story Mode* trên máy bạn (nơi chứa `MinecraftStoryMode.exe` và thư mục `Archives`), giữ nguyên các mục đã tích sẵn rồi nhấn **Tiếp → Cài đặt**. Nếu đã cài bản cũ hơn (`v1.0.4-a`, `v1.0.3-a` hoặc `v1.0.2-a`), bạn có thể cài đè nâng cấp trực tiếp mà không ảnh hưởng `SaveData`.
 4. Vào game, mở **Cài đặt → Âm thanh / Hình ảnh** rồi **bật Phụ đề** để hiển thị đầy đủ lời thoại tiếng Việt và có trải nghiệm tốt hơn. Bạn cũng có thể bật/tắt **Bỏ qua tóm tắt** hoặc **Discord Presence** bất kỳ lúc nào trong **Cài đặt → Lối chơi**.
 5. **Cách gỡ bản Việt hóa về tiếng Anh gốc:** Mở lại `MCSM-Vietnamese-Setup.exe`, tích ô **Gỡ bản Việt hóa đã cài bằng trình này** ngay ở Bước 1 và làm theo hướng dẫn trên màn hình.
 
 > [!NOTE]
 > **Lưu ý Windows Defender SmartScreen & kiểm tra SHA-256:** Do đây là dự án cộng đồng phi thương mại chưa mua chứng thư ký số thương mại (unsigned EXE), Windows có thể hiện thông báo *Windows protected your PC*. Bạn nên đối chiếu đúng mã **SHA-256** trước khi chọn **More info → Run anyway**:
-> - **Bản `v1.0.4-a` (`MCSM-Vietnamese-Setup.exe`, `11,768,320` byte):** `b20ac2c83ded2b248db5a95c7b811cbfbcd202f559213956eb25b4e96a4349d7`
+> - **Bản `v1.0.5-a` (`MCSM-Vietnamese-Setup.exe`, `11,768,320` byte):** `81aa2f7b40cc61be4fd093ba48f81707f4830aae1db6e0b87b1de43151773fa1`
 >
 > Kiểm tra nhanh bằng PowerShell:
 > ```powershell

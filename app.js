@@ -5,11 +5,43 @@
   const REPO_NAME = "mcsm-vi";
   const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
   const API_RELEASES_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=100`;
-  const CACHE_KEY = `mcsm_vi_releases_${REPO_OWNER}_${REPO_NAME}_v3`;
+  const CACHE_KEY = `mcsm_vi_releases_${REPO_OWNER}_${REPO_NAME}_v4`;
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
-  // Verified fallback snapshot of v1.0.5-a if GitHub API is rate-limited or offline
+  // Verified fallback snapshots of v1.0.5-a (SS1) & v1.0.8-b (SS2) if GitHub API is rate-limited or offline
   const FALLBACK_RELEASES = [
+    {
+      tag_name: "v1.0.8-b",
+      name: "Minecraft: Story Mode - Season 2 VIỆT HÓA v1.0.8",
+      draft: false,
+      prerelease: false,
+      published_at: "2026-12-02T04:50:00Z",
+      html_url: `${REPO_URL}/releases/tag/v1.0.8-b`,
+      assets: [
+        {
+          name: "MCSM-S2-Vietnamese-Setup.exe",
+          size: 9727488,
+          download_count: null,
+          browser_download_url: `${REPO_URL}/releases/download/v1.0.8-b/MCSM-S2-Vietnamese-Setup.exe`,
+        },
+      ],
+      body: [
+        "# Minecraft: Story Mode — Season Two · Việt hóa `v1.0.8` (`v1.0.8-b`)",
+        "",
+        "Bản phát hành công khai đầu tiên của **Season Two (Trọn bộ Tập 1–5 & Tổng kết cuối mùa)** trên Windows PC x64 bởi **`@naphelem.`**, đồng thời tích hợp bản sửa **Hiển thị Tập & `%` khi Tạm dừng (`Space`)** và cho phép người dùng **tự chọn thư mục cài đặt thủ công**.",
+        "",
+        "## Tính năng chính",
+        "- **Trọn bộ Tập 1–5 & Tổng kết cuối mùa:** `87` tệp `.landb` / `14,327` dòng hỗ trợ cả Jesse nữ & Jesse nam, danh đề mở/cuối và Bảng Tổng Kết Cuối Mùa.",
+        "- **20 bộ font tiếng Việt `6VSM` BC3:** Tổng hợp đầy đủ dấu tiếng Việt cục bộ từ bản game hợp pháp, `0` lỗi đen chữ.",
+        "- **Hiển thị Tập & `%` khi Tạm dừng (`Space`):** Nạp đồng bộ `GameplayDisplaySmall.font`, nổi rõ trên lớp nền tối dưới chữ `Tạm dừng` (hoạt động độc lập cả khi tắt Discord).",
+        "- **Bỏ qua Recap (`K`) & Discord Presence:** Skip Recap hỗ trợ Tập 2, 3, 4; Discord đồng bộ `173` mốc checkpoint; bật/tắt trong `Cài đặt → Lối chơi`.",
+        "- **Bộ cài 1 tệp để người dùng tự chọn thư mục:** Không hardcode/tự dò đường dẫn, chặn chọn nhầm Season One, không đụng tệp gốc hay save game.",
+        "",
+        "## Kiểm tra tệp",
+        "- **Tệp tải về:** `MCSM-S2-Vietnamese-Setup.exe` (`~9.28` MB)",
+        "- **SHA-256:** `b7947196fad1146ddb9d00678f5b233bf4a42d707573b3380c94aa42b3063478`",
+      ].join("\n"),
+    },
     {
       tag_name: "v1.0.5-a",
       name: "Minecraft: Story Mode - Season 1 VIỆT HÓA v1.0.5",
@@ -44,109 +76,286 @@
     },
   ];
 
-  // Cinema Screening Room & Lightbox shots (index 0..5)
-  const GALLERY_ITEMS = [
-    {
-      src: "./assets/new/skip_recap.png",
-      tag: "CHỤP THỰC TẾ · RECAP",
-      title: "Bỏ qua tóm tắt thực tế trong game",
-      desc: "Huy hiệu [K | Giữ để bỏ qua] nằm gọn ở góc trên-phải trong các đoạn recap đầu tập, tách biệt hoàn toàn với vùng phụ đề tiếng Việt phía dưới.",
-      showSkipDemo: true,
+  const VIEWFINDER_PRESETS = {
+    b: {
+      code: "SEASON 2 · MỚI",
+      src: "./assets/new/ss2/menu.png",
+      alt: "Ảnh chụp thực tế Menu chính Minecraft: Story Mode Season Two tiếng Việt tại Beacontown",
+      width: 1916,
+      height: 1078,
+      title: "Menu chính Season Two",
+      desc: "Bộ 20 font 6VSM BC3 đầy đủ dấu tiếng Việt tại Beacontown.",
+      reel: "ss2",
+      index: 1,
     },
-    {
-      src: "./assets/recap-skip-macro.png",
-      tag: "RENDER CẬN CẢNH · 8 TRẠNG THÁI",
-      title: "Cận cảnh 8 trạng thái nút Skip (giữ phím K)",
-      desc: "Viền xanh chạy dọc 4 cạnh quanh ô phím K theo tiến độ giữ phím, lóe sáng “Đang bỏ qua...” khi đủ và tự hạ sáng sau 6 giây chờ.",
-      showSkipDemo: true,
-    },
-    {
+    a: {
+      code: "SEASON 1 · TRỌN BỘ",
       src: "./assets/new/main.png",
-      tag: "CHỤP THỰC TẾ · MENU CHÍNH",
-      title: "Menu chính trong game",
-      desc: "Ảnh chụp thực tế màn hình Menu chính với bộ chữ pixel tiếng Việt đầy đủ dấu, giữ đúng phong cách Minecraft.",
-      showSkipDemo: false,
+      alt: "Ảnh chụp thực tế Menu chính Minecraft: Story Mode Season One bằng tiếng Việt",
+      width: 1378,
+      height: 832,
+      title: "Menu chính Season One",
+      desc: "Chữ pixel đầy đủ dấu tiếng Việt trên nền sảnh Mùa 1.",
+      reel: "ss1",
+      index: 2,
     },
-    {
-      src: "./assets/new/loichoi.png",
-      tag: "CHỤP THỰC TẾ · TIỆN ÍCH",
-      title: "Bật / tắt tiện ích trong Cài đặt lối chơi",
-      desc: "Bật hoặc tắt nhanh Bỏ qua tóm tắt và Discord Presence ngay trong menu Cài đặt → Lối chơi của game bất kỳ lúc nào.",
-      showSkipDemo: false,
-    },
-    {
-      src: "./assets/new/guide.png",
-      tag: "CHỤP THỰC TẾ · ĐIỀU KHIỂN",
-      title: "Hướng dẫn thao tác phím & chuột trong game",
-      desc: "Màn hình điều khiển chi tiết các phím di chuyển, chạy, tương tác và chuột được dịch đầy đủ, rõ ràng.",
-      showSkipDemo: false,
-    },
-    {
-      src: "./assets/showcase-installer.png",
-      tag: "TRÌNH CÀI ĐẶT · WINDOWS",
-      title: "Trình cài đặt MCSM-Vietnamese-Setup.exe",
-      desc: "Chọn từng tập muốn cài, hỗ trợ bổ sung DirectX khi cần và gỡ sạch về tiếng Anh gốc chỉ với 1 ô tích.",
-      showSkipDemo: false,
-    },
-  ];
+  };
 
-  // Spoiler-free episode showcase metadata for the Telltale 8-episode selector
-  const EPISODES = {
-    1: {
-      num: "TẬP 1 / 8",
-      vi: "Hội Đá",
-      en: "The Order of the Stone",
-      blurb: "Khởi đầu hành trình của Jesse và nhóm bạn tại EnderCon khi một thế lực cổ xưa bất ngờ thức tỉnh.",
-      skip: "Mở màn mùa 1 · Không có recap đầu tập",
+  // Cinema Screening Room Reels (Season 2 showcase in assets/new/ss2 + Season 1 showcase)
+  const GALLERY_REELS = {
+    ss2: [
+      {
+        src: "./assets/new/ss2/skip_recap.png",
+        width: 1917,
+        height: 1078,
+        thumbLabel: "Bỏ qua Recap",
+        tag: "CHỤP THỰC TẾ · RECAP SS2",
+        title: "Bỏ qua tóm tắt thực tế trong Season Two",
+        desc: "Huy hiệu [K | Giữ để bỏ qua] sắc Prismarine Teal nằm gọn ở góc trên-phải trong đoạn Tóm tắt kỳ trước (Tập 2–4), tách biệt khỏi phụ đề tiếng Việt bên dưới.",
+        showSkipDemo: true,
+        skipCutTargetIndex: 1,
+      },
+      {
+        src: "./assets/new/ss2/menu.png",
+        width: 1916,
+        height: 1078,
+        thumbLabel: "Menu chính",
+        tag: "CHỤP THỰC TẾ · MENU CHÍNH SS2",
+        title: "Menu chính Season Two tại Beacontown",
+        desc: "Ảnh chụp thực tế Menu chính Season Two (Danh sách tập, Gói Trọn Mùa, Cài đặt, Thoát game) với font 6VSM BC3 đầy đủ dấu.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/ep.png",
+        width: 1913,
+        height: 1076,
+        thumbLabel: "Chọn Tập 1–5",
+        tag: "CHỤP THỰC TẾ · DANH SÁCH TẬP",
+        title: "Màn hình chọn trọn bộ 5 tập Season Two",
+        desc: "Hiển thị đầy đủ 5 thẻ tập (Tập 1–5), mô tả cốt truyện và nút Crowd Play đã Việt hóa hoàn chỉnh.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/luachon.png",
+        width: 1892,
+        height: 1065,
+        thumbLabel: "Thoại & Lựa chọn",
+        tag: "CHỤP THỰC TẾ · HỘI THOẠI",
+        title: "4 lựa chọn trả lời, thanh thời gian & phụ đề vàng",
+        desc: "Khung chọn đáp án, thanh đếm ngược và dòng gợi ý (\"Im lặng cũng là một lựa chọn.\") sắc nét, cân đối vừa vặn.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/op_credit.png",
+        width: 1917,
+        height: 1078,
+        thumbLabel: "Danh đề mở 3D",
+        tag: "CHỤP THỰC TẾ · DANH ĐỀ MỞ",
+        title: "Danh đề 3D mở đầu trong không gian Beacontown",
+        desc: "Khối chữ nổi VIỆT HÓA / @naphelem. / Telltale Games / GIỚI THIỆU hòa nhập tự nhiên với phối cảnh 3D đầu tập.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/1.png",
+        width: 1916,
+        height: 1078,
+        thumbLabel: "Mở màn kể chuyện",
+        tag: "CHỤP THỰC TẾ · PHÂN CẢNH MỞ",
+        title: "Lời dẫn nhập & phụ đề tiếng Việt 2 dòng gọn gàng",
+        desc: "Lời dẫn chuyện đầu mùa hiển thị rõ ràng với cỡ chữ chuẩn GameplayDisplay, dễ đọc trên mọi nền sáng tối.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/credit.png",
+        width: 1907,
+        height: 1078,
+        thumbLabel: "Danh đề cuối",
+        tag: "CHỤP THỰC TẾ · DANH ĐỀ CUỐI",
+        title: "Danh đề cuối tập (Credit tiếng Việt)",
+        desc: "Tên tập, khối VIỆT HÓA / @naphelem. và toàn bộ chức danh đội ngũ phát triển ở cuối tập đều được Việt hóa đồng bộ.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/ss2/intro.png",
+        width: 1045,
+        height: 597,
+        thumbLabel: "Khởi động & Lưu",
+        tag: "CHỤP THỰC TẾ · MÀN HÌNH ĐẦU",
+        title: "Màn hình khởi động & thông báo tự động lưu",
+        desc: "Thông báo biểu tượng Rương tự động lưu và pháp lý lúc khởi chạy Minecraft2.exe được Việt hóa ngay từ khung hình đầu tiên.",
+        showSkipDemo: false,
+      },
+    ],
+    ss1: [
+      {
+        src: "./assets/new/skip_recap.png",
+        width: 1407,
+        height: 687,
+        thumbLabel: "Bỏ qua Recap",
+        tag: "CHỤP THỰC TẾ · RECAP SS1",
+        title: "Bỏ qua tóm tắt thực tế trong Season One",
+        desc: "Huy hiệu [K | Giữ để bỏ qua] nằm gọn ở góc trên-phải trong các đoạn recap đầu tập, hoàn toàn không che phụ đề tiếng Việt phía dưới.",
+        showSkipDemo: true,
+        skipCutTargetIndex: 2,
+      },
+      {
+        src: "./assets/recap-skip-macro.png",
+        width: 1618,
+        height: 1506,
+        thumbLabel: "Render nút Skip",
+        tag: "RENDER CẬN CẢNH · 8 TRẠNG THÁI",
+        title: "Cận cảnh 8 trạng thái nút Skip (giữ phím K)",
+        desc: "Viền xanh chạy dọc 4 cạnh quanh ô phím K theo tiến độ giữ phím, lóe sáng “Đang bỏ qua...” khi đủ và tự hạ sáng sau 6 giây chờ.",
+        showSkipDemo: true,
+        skipCutTargetIndex: 2,
+      },
+      {
+        src: "./assets/new/main.png",
+        width: 1378,
+        height: 832,
+        thumbLabel: "Menu chính",
+        tag: "CHỤP THỰC TẾ · MENU CHÍNH SS1",
+        title: "Menu chính trong Season One",
+        desc: "Ảnh chụp thực tế màn hình Menu chính với 7 font pixel tiếng Việt đầy đủ dấu, giữ đúng phong cách Minecraft.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/loichoi.png",
+        width: 491,
+        height: 358,
+        thumbLabel: "Cài đặt lối chơi",
+        tag: "CHỤP THỰC TẾ · TIỆN ÍCH",
+        title: "Bật / tắt tiện ích trong Cài đặt lối chơi",
+        desc: "Bật hoặc tắt nhanh Bỏ qua tóm tắt và Discord Presence ngay trong menu Cài đặt → Lối chơi của game bất kỳ lúc nào.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/new/guide.png",
+        width: 1221,
+        height: 851,
+        thumbLabel: "Điều khiển",
+        tag: "CHỤP THỰC TẾ · ĐIỀU KHIỂN",
+        title: "Hướng dẫn thao tác phím & chuột trong game",
+        desc: "Màn hình điều khiển chi tiết các phím di chuyển, chạy, tương tác và chuột được dịch đầy đủ, rõ ràng.",
+        showSkipDemo: false,
+      },
+      {
+        src: "./assets/showcase-installer.png",
+        width: 866,
+        height: 569,
+        thumbLabel: "Trình cài đặt",
+        tag: "TRÌNH CÀI ĐẶT · WINDOWS",
+        title: "Trình cài đặt MCSM-Vietnamese-Setup.exe",
+        desc: "Chọn từng tập muốn cài, hỗ trợ bổ sung DirectX khi cần và gỡ sạch về tiếng Anh gốc chỉ với 1 ô tích.",
+        showSkipDemo: false,
+      },
+    ],
+  };
+
+  // Spoiler-free episode showcase metadata for BOTH seasons
+  const EPISODES_BY_SEASON = {
+    s2: {
+      heading: "Danh sách 5 tập Season Two đã Việt hóa",
+      total: 5,
+      items: {
+        1: {
+          num: "TẬP 1 / 5",
+          vi: "Anh hùng tại gia",
+          en: "Hero in Residence",
+          blurb: "Jesse gánh vác vai trò lãnh đạo Beacontown cho tới khi chiếc Găng tay Prismarine dưới lòng biển kéo cả nhóm vào cuộc phiêu lưu mới.",
+          skip: "Mở màn mùa 2 · Giữ nguyên đoạn tóm tắt gốc",
+        },
+        2: {
+          num: "TẬP 2 / 5",
+          vi: "Hậu quả khổng lồ",
+          en: "Giant Consequences",
+          blurb: "Thử thách băng giá khắc nghiệt từ Admin buộc Jesse và đồng đội vượt qua những cạm bẫy khổng lồ để bảo vệ Beacontown.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        3: {
+          num: "TẬP 3 / 5",
+          vi: "Nhà giam khối vuông",
+          en: "Jailhouse Block",
+          blurb: "Bị đày xuống khu giam giữ ngầm Viện Ánh Dương, Jesse phải tìm đồng minh mới để tìm đường thoát thân và lật mở sự thật.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        4: {
+          num: "TẬP 4 / 5",
+          vi: "Dưới tầng đá nền",
+          en: "Below the Bedrock",
+          blurb: "Hành trình tiến sâu xuống thế giới bị lãng quên bên dưới Bedrock để truy tìm manh mối về nguồn gốc quyền năng Admin.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        5: {
+          num: "TẬP 5 / 5",
+          vi: "Trên cả tuyệt vời",
+          en: "Above and Beyond",
+          blurb: "Trận đối đầu cuối cùng tại Beacontown biến dạng, Giao Thức Vàng và Bảng Tổng Kết Cuối Mùa định đoạt ngã rẽ cho Jesse.",
+          skip: "Chương kết mùa 2 (kèm Bảng Tổng Kết) · Giữ nguyên recap gốc",
+        },
+      },
     },
-    2: {
-      num: "TẬP 2 / 8",
-      vi: "Đến lúc tập hợp",
-      en: "Assembly Required",
-      blurb: "Chia ngã rẽ đi tìm những huyền thoại còn lại của Hội Đá giữa Redstonia và Boom Town.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
-    },
-    3: {
-      num: "TẬP 3 / 8",
-      vi: "Nơi chẳng ai ngờ",
-      en: "The Last Place You Look",
-      blurb: "Cuộc chạy đua xuyên qua The End để tìm kiếm kiến trúc sư Soren cùng bí mật của Hội Đá.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
-    },
-    4: {
-      num: "TẬP 4 / 8",
-      vi: "Một khối, một thế bí",
-      en: "A Block and a Hard Place",
-      blurb: "Đoạn kết cao trào của chương Wither Storm khi sự thật về Hội Đá được phơi bày ở Far Lands.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
-    },
-    5: {
-      num: "TẬP 5 / 8",
-      vi: "Hội Đá ra tay!",
-      en: "Order Up!",
-      blurb: "Mở ra hành trình mới dẫn tới Thành phố Mây lơ lửng trên bầu trời và cuộc truy tìm Nguồn Vĩnh Hằng.",
-      skip: "Mở tuyến phiêu lưu mới · Không có recap đầu tập",
-    },
-    6: {
-      num: "TẬP 6 / 8",
-      vi: "Cánh cổng bí ẩn",
-      en: "A Portal to Mystery",
-      blurb: "Lạc vào tòa dinh thự u ám qua hành lang cổng dịch chuyển, nơi bí ẩn kẻ mang mặt nạ Bí Ngô Trắng chờ lời giải.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
-    },
-    7: {
-      num: "TẬP 7 / 8",
-      vi: "Truy cập bị từ chối",
-      en: "Access Denied",
-      blurb: "Bước vào thế giới bị kiểm soát bởi trí tuệ nhân tạo PAMA và giải cứu cư dân bằng công nghệ kính VR của Harper.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
-    },
-    8: {
-      num: "TẬP 8 / 8",
-      vi: "Hành trình kết thúc?",
-      en: "A Journey's End?",
-      blurb: "Thử thách sinh tử tại đấu trường của các Old Builders để giành lấy Bản Đồ Thế Giới và tìm đường trở về nhà.",
-      skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+    s1: {
+      heading: "Danh sách 8 tập Season One đã Việt hóa",
+      total: 8,
+      items: {
+        1: {
+          num: "TẬP 1 / 8",
+          vi: "Hội Đá",
+          en: "The Order of the Stone",
+          blurb: "Khởi đầu hành trình của Jesse và nhóm bạn tại EnderCon khi một thế lực cổ xưa bất ngờ thức tỉnh.",
+          skip: "Mở màn mùa 1 · Không có recap đầu tập",
+        },
+        2: {
+          num: "TẬP 2 / 8",
+          vi: "Đến lúc tập hợp",
+          en: "Assembly Required",
+          blurb: "Chia ngã rẽ đi tìm những huyền thoại còn lại của Hội Đá giữa Redstonia và Boom Town.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        3: {
+          num: "TẬP 3 / 8",
+          vi: "Nơi chẳng ai ngờ",
+          en: "The Last Place You Look",
+          blurb: "Cuộc chạy đua xuyên qua The End để tìm kiếm kiến trúc sư Soren cùng bí mật của Hội Đá.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        4: {
+          num: "TẬP 4 / 8",
+          vi: "Một khối, một thế bí",
+          en: "A Block and a Hard Place",
+          blurb: "Đoạn kết cao trào của chương Wither Storm khi sự thật về Hội Đá được phơi bày ở Far Lands.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        5: {
+          num: "TẬP 5 / 8",
+          vi: "Hội Đá ra tay!",
+          en: "Order Up!",
+          blurb: "Mở ra hành trình mới dẫn tới Thành phố Mây lơ lửng trên bầu trời và cuộc truy tìm Nguồn Vĩnh Hằng.",
+          skip: "Mở tuyến phiêu lưu mới · Không có recap đầu tập",
+        },
+        6: {
+          num: "TẬP 6 / 8",
+          vi: "Cánh cổng bí ẩn",
+          en: "A Portal to Mystery",
+          blurb: "Lạc vào tòa dinh thự u ám qua hành lang cổng dịch chuyển, nơi bí ẩn kẻ mang mặt nạ Bí Ngô Trắng chờ lời giải.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        7: {
+          num: "TẬP 7 / 8",
+          vi: "Truy cập bị từ chối",
+          en: "Access Denied",
+          blurb: "Bước vào thế giới bị kiểm soát bởi trí tuệ nhân tạo PAMA và giải cứu cư dân bằng công nghệ kính VR của Harper.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+        8: {
+          num: "TẬP 8 / 8",
+          vi: "Hành trình kết thúc?",
+          en: "A Journey's End?",
+          blurb: "Thử thách sinh tử tại đấu trường của các Old Builders để giành lấy Bản Đồ Thế Giới và tìm đường trở về nhà.",
+          skip: "Hỗ trợ giữ phím K bỏ qua tóm tắt đầu tập",
+        },
+      },
     },
   };
 
@@ -170,11 +379,19 @@
     },
     activeModalSeason: null,
     lastFocusedEl: null,
+    viewfinderSeason: "b",
+    activeReel: "ss2",
     stageIndex: 0,
+    lightboxReel: "ss2",
     lightboxIndex: 0,
+    episodeSeason: "s2",
     screeningInView: false,
     reducedMotion: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   };
+
+  function getActiveReelItems() {
+    return GALLERY_REELS[state.activeReel] || GALLERY_REELS.ss2;
+  }
 
   /* --------------------------------------------------------------------------
      Utilities
@@ -493,16 +710,110 @@
   }
 
   /* --------------------------------------------------------------------------
-     Cinema Screening Room + Playable [K | Giữ để bỏ qua] Interactive Engine
+     Hero Viewfinder Switcher + 2-Reel Cinema Screening Room + Hold-K Demo
      -------------------------------------------------------------------------- */
+
+  function selectViewfinder(seasonSuffix) {
+    const preset = VIEWFINDER_PRESETS[seasonSuffix] || VIEWFINDER_PRESETS.b;
+    state.viewfinderSeason = seasonSuffix in VIEWFINDER_PRESETS ? seasonSuffix : "b";
+
+    setText("vf-code", preset.code);
+    setText("vf-title", preset.title);
+    setText("vf-desc", preset.desc);
+
+    const imgEl = document.getElementById("vf-img");
+    if (imgEl) {
+      imgEl.src = preset.src;
+      imgEl.alt = preset.alt;
+      imgEl.width = preset.width;
+      imgEl.height = preset.height;
+    }
+
+    document.querySelectorAll("[data-vf-season]").forEach((btn) => {
+      const active = btn.getAttribute("data-vf-season") === state.viewfinderSeason;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
 
   let shutterTimer = null;
 
+  function renderFilmstrip() {
+    const strip = document.getElementById("screening-filmstrip");
+    if (!strip) return;
+    const items = getActiveReelItems();
+    strip.classList.toggle("is-reel-s2", state.activeReel === "ss2");
+    strip.textContent = "";
+
+    items.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `film-thumb${idx === state.stageIndex ? " is-active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === state.stageIndex));
+      btn.setAttribute("data-stage-index", String(idx));
+
+      const frame = document.createElement("span");
+      frame.className = "film-frame";
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.title;
+      img.width = item.width;
+      img.height = item.height;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const badge = document.createElement("span");
+      badge.className = "film-idx pixel";
+      badge.textContent = `0${idx + 1}`;
+
+      frame.appendChild(img);
+      frame.appendChild(badge);
+
+      const label = document.createElement("span");
+      label.className = "film-label pixel";
+      label.textContent = item.thumbLabel || item.title;
+
+      btn.appendChild(frame);
+      btn.appendChild(label);
+      btn.addEventListener("click", () => {
+        if (idx !== state.stageIndex) {
+          selectStageShot(idx, { withShutter: true });
+        }
+      });
+
+      strip.appendChild(btn);
+    });
+  }
+
+  function selectReel(reelKey, { withShutter = true } = {}) {
+    if (!(reelKey in GALLERY_REELS)) return;
+    state.activeReel = reelKey;
+    state.stageIndex = 0;
+
+    const room = document.getElementById("screening-room");
+    if (room) room.classList.toggle("is-reel-s2", reelKey === "ss2");
+
+    const counter = document.getElementById("stage-counter");
+    if (counter) counter.classList.toggle("is-s2", reelKey === "ss2");
+
+    document.querySelectorAll("[data-reel]").forEach((btn) => {
+      const active = btn.getAttribute("data-reel") === reelKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    renderFilmstrip();
+    selectStageShot(0, { withShutter });
+  }
+
   function selectStageShot(index, { withShutter = true } = {}) {
-    const total = GALLERY_ITEMS.length;
+    const items = getActiveReelItems();
+    const total = items.length;
     const safeIdx = ((index % total) + total) % total;
     state.stageIndex = safeIdx;
-    const item = GALLERY_ITEMS[safeIdx];
+    const item = items[safeIdx];
 
     const viewport = document.getElementById("screening-viewport");
     const shutter = document.getElementById("stage-shutter");
@@ -513,6 +824,8 @@
       if (imgEl) {
         imgEl.src = item.src;
         imgEl.alt = item.title;
+        imgEl.width = item.width;
+        imgEl.height = item.height;
       }
       setText("stage-counter", `CẢNH 0${safeIdx + 1} / 0${total}`);
       setText("stage-tag", item.tag);
@@ -523,7 +836,7 @@
         skipDock.hidden = !item.showSkipDemo;
       }
 
-      document.querySelectorAll("[data-stage-index]").forEach((btn) => {
+      document.querySelectorAll("#screening-filmstrip [data-stage-index]").forEach((btn) => {
         const idx = Number.parseInt(btn.getAttribute("data-stage-index") || "0", 10);
         const active = idx === safeIdx;
         btn.classList.toggle("is-active", active);
@@ -597,9 +910,14 @@
             hud.classList.add("is-complete");
             label.textContent = "Đang bỏ qua...";
 
-            // Diamond Flash -> Cinema shutter cut straight to Main Menu (shot index 2)!
+            // Diamond Flash -> Cinema shutter cut straight to Main Menu of active reel!
+            const currentItem = getActiveReelItems()[state.stageIndex];
+            const targetIdx =
+              currentItem && typeof currentItem.skipCutTargetIndex === "number"
+                ? currentItem.skipCutTargetIndex
+                : 1;
             window.setTimeout(() => {
-              selectStageShot(2, { withShutter: true });
+              selectStageShot(targetIdx, { withShutter: true });
               window.setTimeout(() => {
                 completed = false;
                 progress = 0;
@@ -671,7 +989,8 @@
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (!isScreeningVisibleNow()) return;
-      if (!GALLERY_ITEMS[state.stageIndex] || !GALLERY_ITEMS[state.stageIndex].showSkipDemo) return;
+      const activeShot = getActiveReelItems()[state.stageIndex];
+      if (!activeShot || !activeShot.showSkipDemo) return;
       holdingKey = true;
       ensureRunning();
     });
@@ -691,11 +1010,72 @@
   }
 
   /* --------------------------------------------------------------------------
-     Interactive Telltale 8-Episode Board
+     Interactive Telltale Season & Episode Board (Season 2 + Season 1)
      -------------------------------------------------------------------------- */
 
+  function selectEpisodeSeason(seasonKey) {
+    const meta = EPISODES_BY_SEASON[seasonKey] || EPISODES_BY_SEASON.s2;
+    state.episodeSeason = seasonKey in EPISODES_BY_SEASON ? seasonKey : "s2";
+    const isS2 = state.episodeSeason === "s2";
+
+    setText("episodes-board-title", meta.heading);
+
+    const panel = document.getElementById("episodes-panel");
+    if (panel) panel.classList.toggle("is-s2-board", isS2);
+
+    document.querySelectorAll("[data-ep-season]").forEach((btn) => {
+      const active = btn.getAttribute("data-ep-season") === state.episodeSeason;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    const grid = document.getElementById("episode-grid");
+    if (grid) {
+      grid.className = isS2 ? "episode-grid is-five is-s2-board" : "episode-grid";
+      grid.textContent = "";
+
+      Object.keys(meta.items)
+        .map((n) => Number.parseInt(n, 10))
+        .sort((a, b) => a - b)
+        .forEach((epNum) => {
+          const ep = meta.items[epNum];
+          const li = document.createElement("li");
+          li.className = `episode-tile${epNum === 1 ? " is-selected" : ""}`;
+          li.setAttribute("data-ep", String(epNum));
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "episode-btn";
+          btn.setAttribute("aria-pressed", String(epNum === 1));
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "ep-num pixel";
+          numSpan.textContent = `TẬP ${epNum}`;
+
+          const viStrong = document.createElement("strong");
+          viStrong.className = "ep-vi pixel";
+          viStrong.textContent = ep.vi;
+
+          const enSpan = document.createElement("span");
+          enSpan.className = "ep-en";
+          enSpan.textContent = ep.en;
+
+          btn.appendChild(numSpan);
+          btn.appendChild(viStrong);
+          btn.appendChild(enSpan);
+          btn.addEventListener("click", () => selectEpisode(epNum));
+
+          li.appendChild(btn);
+          grid.appendChild(li);
+        });
+    }
+
+    selectEpisode(1);
+  }
+
   function selectEpisode(epNumber) {
-    const ep = EPISODES[epNumber];
+    const meta = EPISODES_BY_SEASON[state.episodeSeason] || EPISODES_BY_SEASON.s2;
+    const ep = meta.items[epNumber];
     if (!ep) return;
     setText("ep-spot-num", ep.num);
     setText("ep-spot-title", ep.vi);
@@ -991,7 +1371,7 @@
         syncEl.textContent = "Đã đồng bộ trực tiếp từ GitHub Releases.";
       } else {
         const suffix = errorReason ? ` (${errorReason})` : "";
-        syncEl.textContent = `Tạm dùng bản lưu dự phòng v1.0.5-a${suffix}.`;
+        syncEl.textContent = `Tạm dùng bản lưu dự phòng SS1 v1.0.5-a & SS2 v1.0.8-b${suffix}.`;
       }
     }
 
@@ -1002,12 +1382,19 @@
 
   function updateSeasonUi() {
     const relA = state.releases.a;
+    const relB = state.releases.b;
+    const chipParts = [];
+    if (relA) chipParts.push(`SS1 ${relA.tag_name}`);
+    if (relB) chipParts.push(`SS2 ${relB.tag_name}`);
+    if (chipParts.length) {
+      setText("hero-sync-chip", chipParts.join(" · "));
+    }
+
     if (relA) {
       const assetA = pickPrimaryAsset(relA);
       const sizeStr = assetA ? formatBytes(assetA.size) : "Xem trên GitHub";
       const dateShort = formatDateShortVi(relA.published_at);
 
-      setText("hero-sync-chip", `SEASON 1 · ${relA.tag_name}`);
       setText("hero-ss1-tag", relA.tag_name);
       setText("hero-ss1-meta", `${sizeStr} · ${dateShort}`);
       setText("hero-btn-tag", relA.tag_name);
@@ -1034,9 +1421,9 @@
       }
     }
 
-    const relB = state.releases.b;
     const cardB = document.getElementById("card-season-b");
     const btnB = document.getElementById("card-b-btn");
+    const heroBtnB = document.getElementById("hero-download-s2-btn");
     const badgeB = document.getElementById("card-b-badge");
     const heroBadgeB = document.getElementById("hero-ss2-badge");
     const ghB = document.getElementById("card-b-gh");
@@ -1062,19 +1449,18 @@
 
       setText("hero-ss2-tag", relB.tag_name);
       setText("hero-ss2-meta", `${sizeStr} · ${dateShort}`);
+      setText("hero-btn-s2-tag", relB.tag_name);
+      if (heroBtnB) heroBtnB.disabled = false;
+
       setText("card-b-title", relB.name || "Season Two — Việt hóa");
-      setText(
-        "card-b-summary",
-        "Bản Việt hóa Season Two đã ra mắt trên GitHub! Nhấn nút bên dưới để xem thông tin phiên bản và tải xuống."
-      );
       setText("card-b-tag", relB.tag_name);
       setText("card-b-date", formatDateVi(relB.published_at));
       setText("card-b-asset", assetB ? `${assetB.name} (${sizeStr})` : "Xem trên GitHub");
 
       if (btnB) {
         btnB.disabled = false;
-        btnB.className = "btn btn-primary pixel";
-        btnB.textContent = `Xem chi tiết & Tải về (${relB.tag_name})`;
+        btnB.className = "btn btn-emerald pixel";
+        btnB.textContent = "Xem chi tiết & Tải về";
       }
       if (ghB && isSafeHttpUrl(relB.html_url)) {
         ghB.href = relB.html_url;
@@ -1095,6 +1481,7 @@
       }
       setText("hero-ss2-tag", "Chưa phát hành");
       setText("hero-ss2-meta", "Cập nhật sau SS1");
+      if (heroBtnB) heroBtnB.disabled = true;
       setText("card-b-tag", "Chưa phát hành");
       setText("card-b-date", "Sẽ cập nhật sau Season 1");
       setText("card-b-asset", "Đang chờ bản phát hành đuôi -b");
@@ -1156,6 +1543,11 @@
     const rel = state.releases[seasonSuffix];
     if (!rel) return;
 
+    const isS2 = seasonSuffix === "b";
+    if (releaseDialog) {
+      releaseDialog.classList.toggle("is-season2", isS2);
+    }
+
     const primaryAsset = pickPrimaryAsset(rel);
     const sha256 = extractSha256(rel.body);
 
@@ -1176,7 +1568,7 @@
       }
     }
 
-    setText("meta-tag", `${rel.tag_name} (${seasonSuffix === "a" ? "Season 1" : "Season 2"})`);
+    setText("meta-tag", `${rel.tag_name} (${isS2 ? "Season 2" : "Season 1"})`);
     setText("meta-date", formatDateVi(rel.published_at));
     setText("meta-asset", primaryAsset ? primaryAsset.name : "Xem trên GitHub");
 
@@ -1242,6 +1634,7 @@
 
     const dlLink = document.getElementById("modal-download-link");
     if (dlLink) {
+      dlLink.className = `btn ${isS2 ? "btn-emerald" : "btn-primary"} pixel`;
       if (primaryAsset && isSafeHttpUrl(primaryAsset.browser_download_url)) {
         dlLink.href = primaryAsset.browser_download_url;
         dlLink.textContent = `Tải ${primaryAsset.name} (${formatBytes(primaryAsset.size)})`;
@@ -1252,8 +1645,10 @@
     }
   }
 
-  function openLightbox(index, triggerEl) {
-    if (!lightbox || !GALLERY_ITEMS.length) return;
+  function openLightbox(index, triggerEl, reelKey = state.activeReel) {
+    state.lightboxReel = reelKey in GALLERY_REELS ? reelKey : state.activeReel;
+    const items = GALLERY_REELS[state.lightboxReel] || [];
+    if (!lightbox || !items.length) return;
     state.lastFocusedEl = triggerEl || document.activeElement;
     showLightboxItem(index);
     lightbox.hidden = false;
@@ -1263,10 +1658,11 @@
   }
 
   function showLightboxItem(index) {
-    const total = GALLERY_ITEMS.length;
+    const items = GALLERY_REELS[state.lightboxReel] || getActiveReelItems();
+    const total = items.length;
     const safeIdx = ((index % total) + total) % total;
     state.lightboxIndex = safeIdx;
-    const item = GALLERY_ITEMS[safeIdx];
+    const item = items[safeIdx];
 
     if (lightboxImg) {
       lightboxImg.src = item.src;
@@ -1361,12 +1757,30 @@
     const modalRefreshBtn = document.getElementById("modal-refresh-btn");
     if (modalRefreshBtn) modalRefreshBtn.addEventListener("click", () => fetchReleases({ forceRefresh: true }));
 
-    // Screening Room controls
-    document.querySelectorAll("[data-stage-index]").forEach((btn) => {
+    // Hero Viewfinder season switcher & zoom
+    document.querySelectorAll("[data-vf-season]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number.parseInt(btn.getAttribute("data-stage-index") || "0", 10);
-        if (!Number.isNaN(idx) && idx !== state.stageIndex) {
-          selectStageShot(idx, { withShutter: true });
+        const s = btn.getAttribute("data-vf-season");
+        if (s && s !== state.viewfinderSeason) {
+          selectViewfinder(s);
+        }
+      });
+    });
+
+    const vfZoom = document.getElementById("vf-zoom-btn");
+    if (vfZoom) {
+      vfZoom.addEventListener("click", () => {
+        const preset = VIEWFINDER_PRESETS[state.viewfinderSeason] || VIEWFINDER_PRESETS.b;
+        openLightbox(preset.index, vfZoom, preset.reel);
+      });
+    }
+
+    // Screening Room controls + 2-Reel Switcher
+    document.querySelectorAll("[data-reel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const reel = btn.getAttribute("data-reel");
+        if (reel && reel !== state.activeReel) {
+          selectReel(reel, { withShutter: true });
         }
       });
     });
@@ -1377,14 +1791,16 @@
     const stageImgBtn = document.getElementById("stage-img-btn");
     if (stagePrev) stagePrev.addEventListener("click", () => selectStageShot(state.stageIndex - 1));
     if (stageNext) stageNext.addEventListener("click", () => selectStageShot(state.stageIndex + 1));
-    if (stageZoom) stageZoom.addEventListener("click", () => openLightbox(state.stageIndex, stageZoom));
-    if (stageImgBtn) stageImgBtn.addEventListener("click", () => openLightbox(state.stageIndex, stageImgBtn));
+    if (stageZoom) stageZoom.addEventListener("click", () => openLightbox(state.stageIndex, stageZoom, state.activeReel));
+    if (stageImgBtn) stageImgBtn.addEventListener("click", () => openLightbox(state.stageIndex, stageImgBtn, state.activeReel));
 
-    // Hero direct lightbox trigger
-    document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
+    // Interactive Season & Episode Board tabs
+    document.querySelectorAll("[data-ep-season]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number.parseInt(btn.getAttribute("data-lightbox-index") || "0", 10);
-        openLightbox(Number.isNaN(idx) ? 0 : idx, btn);
+        const epSeason = btn.getAttribute("data-ep-season");
+        if (epSeason && epSeason !== state.episodeSeason) {
+          selectEpisodeSeason(epSeason);
+        }
       });
     });
 
@@ -1400,14 +1816,6 @@
         if (ev.target === lightbox) closeLightbox();
       });
     }
-
-    // Telltale 8-Episode selector
-    document.querySelectorAll("#episode-grid .episode-tile").forEach((tile) => {
-      const epNum = Number.parseInt(tile.getAttribute("data-ep") || "1", 10);
-      const btn = tile.querySelector("button");
-      if (!btn) return;
-      btn.addEventListener("click", () => selectEpisode(epNum));
-    });
 
     // Clipboard copy
     document.querySelectorAll("[data-copy-target]").forEach((btn) => {
@@ -1443,8 +1851,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applyReleaseList(FALLBACK_RELEASES, "loading");
-    selectStageShot(0, { withShutter: false });
-    selectEpisode(1);
+    selectViewfinder("b");
+    selectReel("ss2", { withShutter: false });
+    selectEpisodeSeason("s2");
     bindEvents();
     initCinemaCamera();
     initObservers();
